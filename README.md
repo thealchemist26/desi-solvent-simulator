@@ -1,4 +1,17 @@
-# DESI Solvent Flow Simulator
+# DESI Solvent Flow Simulator v1.1
+
+## What's new in v1.1
+
+- **The spray now stays on.** In v1.0 it acted only at the first step, so the flow faded to almost nothing. Simulated flow patterns will look different from v1.0, including the example images below.
+- Ridges at the left edge now block the incoming spray.
+- This README no longer lists a wetting control, which the program does not have. The run instructions are corrected.
+
+## Version history
+
+| Version | File | Changes |
+| --- | --- | --- |
+| v1.1 | `desi-solvent-simulator.ipynb` | Fixes listed above |
+| v1.0 | [`older_versions/desi-solvent-simulator_v1.0.ipynb`](older_versions/desi-solvent-simulator_v1.0.ipynb) | First version |
 
 ## Overview
 
@@ -11,7 +24,6 @@ This Python application simulates the Desorption Electrospray Ionization (DESI) 
 - Multiple ridge patterns: parallel lines, wavy lines, and whorls
 - Adjustable parameters: spray angle, tip-to-surface distance, spray width, and more
 - DESI schematic visualisation
-- Wetting factor control for surface interaction simulation
 - Added roughness to the fingerprint ridges to simulate real-life fingerprint morphology (NEW FEATURE)
 - Added Tau slider to chnage the viscosity of solvents (NEW FEATURE)
   
@@ -29,19 +41,19 @@ This Python application simulates the Desorption Electrospray Ionization (DESI) 
 1. Ensure you have Python 3.x installed on your system.
 2. Install the required dependencies:
    ```bash
-   pip install numpy matplotlib pillow scipy
+   pip install numpy matplotlib pillow scipy notebook
    ```
 3. Clone this repository:
    ```bash
-   git clone https://github.com/thealchemist26/desi-solvent-flow-simulator.git
-   cd desi-solvent-flow-simulator
+   git clone https://github.com/thealchemist26/desi-solvent-simulator.git
+   cd desi-solvent-simulator
    ```
 
 ## Usage
 
-Run the script:
+Open the notebook and run its first cell:
 ```bash
-python desi_solvent_flow_simulator.py
+jupyter notebook desi-solvent-simulator.ipynb
 ```
 
 1. The main application window and a schematic window will appear.
@@ -59,7 +71,6 @@ python desi_solvent_flow_simulator.py
 - Tip to Surface Distance: 1mm to 10mm
 - Spray Width Factor: 0.5 to 2.0
 - Spray Profile Type: Gaussian or uniform
-- Wetting Factor: 0.0 to 1.0
 
 ### Visualisation
 
@@ -72,7 +83,7 @@ python desi_solvent_flow_simulator.py
 - D2Q9 LBM model
 - 2D grid (300x100)
 - 9 velocity directions
-- Relaxation time (tau) = 1.0
+- Relaxation time (tau) set with a slider, 1.0 by default
 - Collision and streaming steps for fluid dynamics
 
 ## Reference Table for Tau Value and Kinematic viscosity of different solvents
@@ -82,7 +93,9 @@ python desi_solvent_flow_simulator.py
 
 ## Limitations and Future Improvements
 
-- Simplified wetting model
+- Wetting is not modelled
+- Speeds are in lattice units, not physical units
+- Ridges stop the flow in a simplified way, and the top and bottom edges are joined
 - Potential performance optimizations for larger simulations
 - Opportunity for custom pattern import
 
