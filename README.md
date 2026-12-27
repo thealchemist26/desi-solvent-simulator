@@ -22,7 +22,7 @@ In v1.0 the flow dies out. In v1.1 it keeps moving across the ridges.
 
 - The v1.1 flow is still rising slowly at step 1000, so it has not fully settled.
 - Speeds are in lattice units, not physical units.
-- Neither version has been compared with a real DESI experiment.
+- v1.1 has not been compared with a real DESI experiment. The original code has, see [Publication](#publication).
 
 ![Forward speed at x = 60 over 1000 steps, v1.0 and v1.1](images/spray-speed-over-time.png)
 
@@ -38,6 +38,22 @@ The pictures below use one fixed colour scale. The program rescales its colours 
 | --- | --- | --- |
 | v1.1 | `desi-solvent-simulator.ipynb` | Fixes listed above |
 | v1.0 | [`older_versions/desi-solvent-simulator_v1.0.ipynb`](older_versions/desi-solvent-simulator_v1.0.ipynb) | First version |
+
+## Publication
+
+This simulator was used in a published study of DESI imaging of fingerprints:
+
+> Krishna, R.; Millard, G.; Bradshaw, R.; Cole, L. M.; Francese, S. Dissecting the Suitability of DESI-MSI for Molecular Fingerprinting. *Anal. Chem.* **2026**. https://doi.org/10.1021/acs.analchem.5c08143
+
+Figure 3 of the paper compares simulated solvent flow with experimental DESI ion images of fingerprints lying parallel and perpendicular to the sampling direction. The authors report that both show solvent running along the furrows of a parallel print, and spilling over the ridges of a perpendicular one.
+
+**Settings used:** parallel ridges rotated by -32°, and whorl ridges; sprayer angle 72°, tip distance 1, spray width 1, Gaussian profile, tau 1.00.
+
+**What the comparison covers**
+
+- It was made with the original code (v1.0), in which the spray acts only at the first step. v1.1 has not been compared with experiment, and gives different flow pictures.
+- It is a visual comparison, not a measured fit.
+- The simulation shows only the flow of solvent, not the transport of analytes.
 
 ## Overview
 
