@@ -6,6 +6,32 @@
 - Ridges at the left edge now block the incoming spray.
 - This README no longer lists a wetting control, which the program does not have. The run instructions are corrected.
 
+### Test data: v1.0 and v1.1 compared
+
+Both versions were run for 1000 steps with the default settings (sprayer angle 72°, tip distance 5 mm, spray width 1.0, Gaussian profile, tau 1.0) and identical ridges. The table shows the mean forward speed between the ridges at x = 60, one fifth of the way across. The spray enters at a forward speed of 0.0062.
+
+| Step | Parallel lines, v1.0 | Parallel lines, v1.1 | Whorl, v1.0 | Whorl, v1.1 |
+| --- | --- | --- | --- | --- |
+| 200 | 0.0000045 | 0.0017 | 0.0000019 | 0.00038 |
+| 500 | 0.0000001 | 0.0030 | 0.0000003 | 0.0013 |
+| 1000 | about 0 | 0.0037 | about 0 | 0.0022 |
+
+In v1.0 the flow dies out. In v1.1 it keeps moving across the ridges.
+
+**Limits of this data**
+
+- The v1.1 flow is still rising slowly at step 1000, so it has not fully settled.
+- Speeds are in lattice units, not physical units.
+- Neither version has been compared with a real DESI experiment.
+
+![Forward speed at x = 60 over 1000 steps, v1.0 and v1.1](images/spray-speed-over-time.png)
+
+The pictures below use one fixed colour scale. The program rescales its colours at every step, so a nearly dead flow can still look bright on screen.
+
+![Flow over parallel ridges at five time steps, v1.0 and v1.1](images/spray-parallel-v1.0-vs-v1.1.png)
+
+![Flow over whorl ridges at five time steps, v1.0 and v1.1](images/spray-whorl-v1.0-vs-v1.1.png)
+
 ## Version history
 
 | Version | File | Changes |
