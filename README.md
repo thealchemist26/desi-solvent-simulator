@@ -1,4 +1,43 @@
-# DESI Solvent Flow Simulator
+# DESI Solvent Flow Simulator v1.1
+
+## What's new in v1.1
+
+- **The spray now stays on.** In v1.0 it acted only at the first step, so the flow faded to almost nothing. Simulated flow patterns will look different from v1.0, including the example images below.
+- Ridges at the left edge now block the incoming spray.
+- This README no longer lists a wetting control, which the program does not have. The run instructions are corrected.
+
+### Test data: v1.0 and v1.1 compared
+
+Both versions were run for 1000 steps with the default settings (sprayer angle 72°, tip distance 5 mm, spray width 1.0, Gaussian profile, tau 1.0) and identical ridges. The table shows the mean forward speed between the ridges at x = 60, one fifth of the way across. The spray enters at a forward speed of 0.0062.
+
+| Step | Parallel lines, v1.0 | Parallel lines, v1.1 | Whorl, v1.0 | Whorl, v1.1 |
+| --- | --- | --- | --- | --- |
+| 200 | 0.0000045 | 0.0017 | 0.0000019 | 0.00038 |
+| 500 | 0.0000001 | 0.0030 | 0.0000003 | 0.0013 |
+| 1000 | about 0 | 0.0037 | about 0 | 0.0022 |
+
+In v1.0 the flow dies out. In v1.1 it keeps moving across the ridges.
+
+**Limits of this data**
+
+- The v1.1 flow is still rising slowly at step 1000, so it has not fully settled.
+- Speeds are in lattice units, not physical units.
+- Neither version has been compared with a real DESI experiment.
+
+![Forward speed at x = 60 over 1000 steps, v1.0 and v1.1](images/spray-speed-over-time.png)
+
+The pictures below use one fixed colour scale. The program rescales its colours at every step, so a nearly dead flow can still look bright on screen.
+
+![Flow over parallel ridges at five time steps, v1.0 and v1.1](images/spray-parallel-v1.0-vs-v1.1.png)
+
+![Flow over whorl ridges at five time steps, v1.0 and v1.1](images/spray-whorl-v1.0-vs-v1.1.png)
+
+## Version history
+
+| Version | File | Changes |
+| --- | --- | --- |
+| v1.1 | `desi-solvent-simulator.ipynb` | Fixes listed above |
+| v1.0 | [`older_versions/desi-solvent-simulator_v1.0.ipynb`](older_versions/desi-solvent-simulator_v1.0.ipynb) | First version |
 
 ## Overview
 
@@ -11,7 +50,6 @@ This Python application simulates the Desorption Electrospray Ionization (DESI) 
 - Multiple ridge patterns: parallel lines, wavy lines, and whorls
 - Adjustable parameters: spray angle, tip-to-surface distance, spray width, and more
 - DESI schematic visualisation
-- Wetting factor control for surface interaction simulation
 - Added roughness to the fingerprint ridges to simulate real-life fingerprint morphology (NEW FEATURE)
 - Added Tau slider to chnage the viscosity of solvents (NEW FEATURE)
   
@@ -29,19 +67,19 @@ This Python application simulates the Desorption Electrospray Ionization (DESI) 
 1. Ensure you have Python 3.x installed on your system.
 2. Install the required dependencies:
    ```bash
-   pip install numpy matplotlib pillow scipy
+   pip install numpy matplotlib pillow scipy notebook
    ```
 3. Clone this repository:
    ```bash
-   git clone https://github.com/thealchemist26/desi-solvent-flow-simulator.git
-   cd desi-solvent-flow-simulator
+   git clone https://github.com/thealchemist26/desi-solvent-simulator.git
+   cd desi-solvent-simulator
    ```
 
 ## Usage
 
-Run the script:
+Open the notebook and run its first cell:
 ```bash
-python desi_solvent_flow_simulator.py
+jupyter notebook desi-solvent-simulator.ipynb
 ```
 
 1. The main application window and a schematic window will appear.
@@ -59,7 +97,6 @@ python desi_solvent_flow_simulator.py
 - Tip to Surface Distance: 1mm to 10mm
 - Spray Width Factor: 0.5 to 2.0
 - Spray Profile Type: Gaussian or uniform
-- Wetting Factor: 0.0 to 1.0
 
 ### Visualisation
 
@@ -72,7 +109,7 @@ python desi_solvent_flow_simulator.py
 - D2Q9 LBM model
 - 2D grid (300x100)
 - 9 velocity directions
-- Relaxation time (tau) = 1.0
+- Relaxation time (tau) set with a slider, 1.0 by default
 - Collision and streaming steps for fluid dynamics
 
 ## Reference Table for Tau Value and Kinematic viscosity of different solvents
@@ -82,7 +119,9 @@ python desi_solvent_flow_simulator.py
 
 ## Limitations and Future Improvements
 
-- Simplified wetting model
+- Wetting is not modelled
+- Speeds are in lattice units, not physical units
+- Ridges stop the flow in a simplified way, and the top and bottom edges are joined
 - Potential performance optimizations for larger simulations
 - Opportunity for custom pattern import
 
